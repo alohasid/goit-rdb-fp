@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS pandemic;
+USE pandemic;
+
+CREATE TABLE infectious_cases (
+    entity VARCHAR(100),
+    code VARCHAR(10),
+    year INT,
+    number_yaws FLOAT,
+    polio_cases FLOAT,
+    cases_guinea_worm FLOAT,
+    number_rabies FLOAT,
+    number_malaria FLOAT,
+    number_hiv FLOAT,
+    number_tuberculosis FLOAT,
+    number_smallpox FLOAT,
+    number_cholera_cases FLOAT
+);
+
+SELECT COUNT(*) AS row_count FROM infectious_cases;
+SELECT * FROM infectious_cases LIMIT 10;

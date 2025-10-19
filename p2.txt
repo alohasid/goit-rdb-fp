@@ -1,0 +1,49 @@
+CREATE TABLE countries (
+    country_id INT AUTO_INCREMENT PRIMARY KEY,
+    entity VARCHAR(100) NOT NULL,
+    code VARCHAR(10)
+);
+
+INSERT INTO countries (entity, code)
+SELECT DISTINCT entity, code
+FROM infectious_cases;
+
+CREATE TABLE infectious_cases_normalized (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    country_id INT,
+    year INT,
+    number_yaws FLOAT,
+    polio_cases FLOAT,
+    cases_guinea_worm FLOAT,
+    number_rabies FLOAT,
+    number_malaria FLOAT,
+    number_hiv FLOAT,
+    number_tuberculosis FLOAT,
+    number_smallpox FLOAT,
+    number_cholera_cases FLOAT,
+    FOREIGN KEY (country_id) REFERENCES countries(country_id)
+);
+
+INSERT INTO infectious_cases_normalized (
+    country_id, year, number_yaws, polio_cases, cases_guinea_worm,
+    number_rabies, number_malaria, number_hiv, number_tuberculosis,
+    number_smallpox, number_cholera_cases
+)
+SELECT 
+    c.country_id,
+    ic.year,
+    ic.number_yaws,
+    ic.polio_cases,
+    ic.cases_guinea_worm,
+    ic.number_rabies,
+    ic.number_malaria,
+    ic.number_hiv,
+    ic.number_tuberculosis,
+    ic.number_smallpox,
+    ic.number_cholera_cases
+FROM infectious_cases ic
+JOIN countries c ON ic.entity = c.entity AND ic.code = c.code;
+
+SELECT COUNT(*) AS normalized_row_count FROM infectious_cases_normalized;
+SELECT * FROM countries LIMIT 10;
+SELECT * FROM infectious_cases_normalized LIMIT 10;

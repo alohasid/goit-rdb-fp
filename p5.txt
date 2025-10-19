@@ -1,0 +1,38 @@
+DROP FUNCTION IF EXISTS calculate_year_difference;
+
+DELIMITER //
+CREATE FUNCTION calculate_year_difference(input_year INT)
+RETURNS INT
+DETERMINISTIC
+BEGIN
+    DECLARE january_first DATE;
+    SET january_first = STR_TO_DATE(CONCAT(input_year, '-01-01'), '%Y-%m-%d');
+    RETURN TIMESTAMPDIFF(YEAR, january_first, CURDATE());
+END //
+DELIMITER ;
+
+SELECT 
+    year,
+    calculate_year_difference(year) AS year_difference
+FROM infectious_cases_normalized
+LIMIT 10;
+
+
+DROP FUNCTION IF EXISTS calculate_disease_per_period;
+
+DELIMITER //
+CREATE FUNCTION calculate_disease_per_period(disease_count FLOAT, divider INT)
+RETURNS FLOAT
+DETERMINISTIC
+BEGIN
+    RETURN disease_count / divider;
+END //
+DELIMITER ;
+
+SELECT 
+    year,
+    number_rabies,
+    calculate_disease_per_period(number_rabies, 12) AS rabies_per_month
+FROM infectious_cases_normalized
+WHERE number_rabies IS NOT NULL AND number_rabies != ''
+LIMIT 10;
